@@ -1,212 +1,56 @@
-/* Colores y letras de esbelleza.org */
+/*
+  styles.css · Complemento a Tailwind
+  Todo el diseño de la página está hecho con clases de Tailwind en index.html.
+  Aquí solo va lo que Tailwind no cubre bien con clases: los detalles del
+  navegador (barra de desplazamiento, cursor de texto, toque en el móvil),
+  el modo de movimiento reducido y la impresión.
+*/
+
+/* Colores de la marca Es Belleza (los mismos que el tema de Tailwind) */
 :root {
-  --fondo: oklch(98.5% .006 85);
-  --texto: oklch(24% .014 55);
-  --texto-suave: oklch(46% .015 60);
-  --acento: oklch(42% .078 33);
-  --acento-hover: oklch(36% .078 33);
-  --suave: oklch(95.5% .01 82);
-  --linea: oklch(90% .012 80);
-  --titulos: "Newsreader", Georgia, "Times New Roman", serif;
-  --cuerpo: "Karla", ui-sans-serif, system-ui, sans-serif;
-  --ancho: 44rem;
+  --eb-fondo: oklch(98.5% .006 85);
+  --eb-texto: oklch(24% .014 55);
+  --eb-acento: oklch(42% .078 33);
+  --eb-linea: oklch(90% .012 80);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Detalles del navegador con los colores de la marca */
+html {
+  scrollbar-color: var(--eb-linea) var(--eb-fondo); /* barra de desplazamiento */
+  accent-color: var(--eb-acento);                   /* controles de formulario */
+  caret-color: var(--eb-acento);                    /* cursor al escribir */
+  -webkit-tap-highlight-color: transparent;         /* sin recuadro gris al tocar en el móvil */
+  -webkit-text-size-adjust: 100%;                   /* el móvil no agranda el texto por su cuenta */
+  text-size-adjust: 100%;
+}
 
 body {
-  margin: 0;
-  background: var(--fondo);
-  color: var(--texto);
-  font-family: var(--cuerpo);
-  font-size: 1.125rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-::selection { background: oklch(42% .078 33 / .18); color: var(--texto); }
-
-.contenedor {
-  width: min(100% - 2.5rem, var(--ancho));
-  margin-inline: auto;
+/* Si la persona ha pedido menos movimiento en su sistema, se quitan las transiciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
 }
 
-/* Cabecera */
-.cabecera {
-  padding-block: 1.75rem;
-  border-bottom: 1px solid var(--linea);
-}
-.cabecera img { display: block; height: 2.25rem; width: auto; }
+/* Al imprimir: sin menú, fondo blanco y con la dirección de cada enlace */
+@media print {
+  nav {
+    display: none;
+  }
 
-/* Portada */
-.portada { padding-block: clamp(4rem, 12vw, 8rem) clamp(3.5rem, 9vw, 6rem); }
+  body,
+  section {
+    background: #fff !important;
+  }
 
-h1, h2 {
-  font-family: var(--titulos);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  margin: 0;
-}
-
-h1 {
-  font-size: clamp(2.5rem, 7vw, 4.25rem);
-  line-height: 1.05;
-  max-width: 16ch;
-}
-
-.entradilla {
-  margin: 1.5rem 0 0;
-  max-width: 34ch;
-  font-size: clamp(1.2rem, 2.4vw, 1.375rem);
-  line-height: 1.5;
-  color: var(--texto-suave);
-  text-wrap: pretty;
-}
-
-.boton {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  margin-top: 2.5rem;
-  padding: .9rem 1.4rem;
-  background: var(--acento);
-  color: var(--fondo);
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: .25rem;
-  transition: background-color .2s cubic-bezier(.2, 0, 0, 1), transform .2s cubic-bezier(.2, 0, 0, 1);
-}
-.boton svg { transition: transform .25s cubic-bezier(.2, 0, 0, 1); }
-.boton:hover { background: var(--acento-hover); }
-.boton:hover svg { transform: translateY(2px); }
-.boton:active { transform: scale(.98); }
-
-:focus-visible {
-  outline: 2px solid var(--acento);
-  outline-offset: 3px;
-  border-radius: .25rem;
-}
-
-/* Secciones */
-section {
-  padding-block: clamp(3.5rem, 8vw, 5.5rem);
-  border-top: 1px solid var(--linea);
-}
-
-h2 {
-  font-size: clamp(1.875rem, 4.5vw, 2.5rem);
-  line-height: 1.15;
-  margin-bottom: 2rem;
-  scroll-margin-top: 2rem;
-}
-
-/* Lista de lo que se aprende */
-.aprendes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.aprendes li {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr;
-  gap: 1rem;
-  padding-block: 1.15rem;
-  border-bottom: 1px solid var(--linea);
-  max-width: 60ch;
-}
-.aprendes li:first-child { padding-top: 0; }
-.aprendes svg { margin-top: .3rem; color: var(--acento); }
-
-/* Ejemplo del taller */
-.practica { background: var(--suave); }
-.cita {
-  margin: 0;
-  font-family: var(--titulos);
-  font-style: italic;
-  font-size: clamp(1.6rem, 4vw, 2.25rem);
-  line-height: 1.3;
-  max-width: 28ch;
-  text-wrap: balance;
-}
-/* Por qué este taller */
-.porque p { margin: 0 0 1.25rem; max-width: 58ch; color: var(--texto-suave); }
-.porque .destacado {
-  font-family: var(--titulos);
-  font-size: clamp(1.35rem, 3vw, 1.6rem);
-  line-height: 1.4;
-  color: var(--texto);
-  text-wrap: pretty;
-  margin-bottom: 1.5rem;
-}
-.explicacion.explicacion-primera { margin: 0 0 2rem; }
-.contacto .boton { margin-top: 0; }
-
-/* Datos del taller */
-.ficha { margin: 0; max-width: 60ch; }
-.ficha div {
-  display: grid;
-  grid-template-columns: minmax(7rem, 10rem) 1fr;
-  gap: 1rem;
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--linea);
-}
-.ficha div:first-child { padding-top: 0; }
-.ficha dt { font-weight: 700; }
-.ficha dd { margin: 0; }
-@media (max-width: 34rem) {
-  .ficha div { grid-template-columns: 1fr; gap: .25rem; }
-}
-
-/* Quién imparte el taller */
-.autor p { margin: 0 0 1.25rem; max-width: 58ch; color: var(--texto-suave); }
-.autor .autor-intro {
-  font-family: var(--titulos);
-  font-size: clamp(1.35rem, 3vw, 1.6rem);
-  line-height: 1.4;
-  color: var(--texto);
-  text-wrap: pretty;
-}
-.trayectoria {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 2.5rem 3rem;
-  margin: 2.75rem 0 2.5rem;
-}
-.trayectoria h3 {
-  margin: 0 0 1rem;
-  font-family: var(--titulos);
-  font-size: 1.375rem;
-  font-weight: 500;
-}
-.lista-fina { list-style: none; margin: 0; padding: 0; }
-.lista-fina li {
-  display: grid;
-  gap: .2rem;
-  padding-block: .9rem;
-  border-top: 1px solid var(--linea);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.lista-fina strong { font-weight: 700; }
-.lista-fina span { color: var(--texto-suave); }
-
-.enlace {
-  color: var(--acento);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .25em;
-  transition: text-decoration-thickness .15s ease-out;
-}
-.enlace:hover { text-decoration-thickness: 2px; }
-
-.explicacion {
-  margin: 1.5rem 0 0;
-  max-width: 52ch;
-  color: var(--texto-suave);
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: .85em;
+  }
 }

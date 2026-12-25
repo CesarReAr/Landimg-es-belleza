@@ -1,119 +1,167 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth motion-reduce:scroll-auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Es Belleza · Taller de venta para equipos de perfumería</title>
   <meta name="description" content="Practica cómo descubrir qué busca cada cliente y recomendarle una rutina que encaje con sus necesidades.">
   <meta name="theme-color" content="#faf8f4">
+
+  <!-- Letras de esbelleza.org -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;700&display=swap">
+
+  <!-- Tailwind CSS v4 por CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Colores y letras de la marca como tema de Tailwind (crea clases como bg-fondo, text-acento o font-titulos) -->
+  <style type="text/tailwindcss">
+    @theme {
+      --color-fondo: oklch(98.5% .006 85);
+      --color-texto: oklch(24% .014 55);
+      --color-suave: oklch(46% .015 60);
+      --color-acento: oklch(42% .078 33);
+      --color-acento-oscuro: oklch(36% .078 33);
+      --color-crema: oklch(95.5% .01 82);
+      --color-linea: oklch(90% .012 80);
+      --font-titulos: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-cuerpo: "Karla", ui-sans-serif, system-ui, sans-serif;
+    }
+  </style>
+
+  <!-- CSS propio: solo lo que Tailwind no cubre con clases -->
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="bg-fondo text-texto font-cuerpo text-lg leading-relaxed antialiased selection:bg-acento/20">
 
-<header class="cabecera">
-  <div class="contenedor">
-    <img src="eb-logo.png" alt="Es Belleza" width="1336" height="343">
+<header class="border-b border-linea">
+  <div class="mx-auto max-w-[46.5rem] px-5 py-7 flex items-center justify-between gap-6">
+    <a href="#inicio" class="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento">
+      <img src="img/eb-logo.png" alt="Es Belleza" width="1336" height="343" class="block h-9 w-auto">
+    </a>
+    <nav aria-label="Secciones" class="hidden md:block">
+      <ul class="flex gap-6 text-base font-medium">
+        <li><a href="#propuesta" class="text-suave hover:text-acento transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento rounded-sm">Propuesta</a></li>
+        <li><a href="#formato" class="text-suave hover:text-acento transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento rounded-sm">Formato</a></li>
+        <li><a href="#autor" class="text-suave hover:text-acento transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento rounded-sm">Quién soy</a></li>
+        <li><a href="#contacto" class="text-suave hover:text-acento transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento rounded-sm">Contacto</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-<main>
-  <div class="portada contenedor">
-    <h1>Taller de venta para equipos de perfumería</h1>
-    <p class="entradilla">Practica cómo descubrir qué busca cada cliente y recomendarle una rutina que encaje con sus necesidades.</p>
-    <a class="boton" href="#propuesta">
+<main id="inicio">
+  <!-- Portada -->
+  <div class="mx-auto max-w-[46.5rem] px-5 pt-[clamp(4rem,12vw,8rem)] pb-[clamp(3.5rem,9vw,6rem)]">
+    <h1 class="font-titulos font-medium text-[clamp(2.5rem,7vw,4.25rem)] leading-[1.05] tracking-[-0.015em] max-w-[16ch] text-balance">Taller de venta para equipos de perfumería</h1>
+    <p class="mt-6 max-w-[34ch] text-[clamp(1.2rem,2.4vw,1.375rem)] leading-normal text-suave text-pretty">Practica cómo descubrir qué busca cada cliente y recomendarle una rutina que encaje con sus necesidades.</p>
+    <a href="#propuesta" class="group mt-10 inline-flex items-center gap-2.5 rounded-sm bg-acento px-[1.4rem] py-[.9rem] font-medium text-fondo transition hover:bg-acento-oscuro active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-acento">
       Ver la propuesta
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="transition-transform group-hover:translate-y-0.5"><path d="M8 3v10m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
 
-  <section class="porque">
-    <div class="contenedor">
-      <h2 id="propuesta">Por qué este taller</h2>
-      <p class="destacado">Un cliente entra en la perfumería, se acerca al lineal y dice: «No, gracias. Solo estoy mirando». Muchas veces la venta no se pierde por un no: se pierde porque nos retiramos demasiado pronto.</p>
-      <p>La conversión no mejora simplemente insistiendo. Mejora cuando el equipo sabe qué preguntar, escucha la respuesta y recomienda con criterio. Eso es lo que trabaja este taller, y se nota en tres indicadores de la tienda: la conversión, las unidades por ticket (UPT) y el ticket medio.</p>
+  <!-- Por qué este taller -->
+  <section id="propuesta" class="scroll-mt-8 border-t border-linea py-[clamp(3.5rem,8vw,5.5rem)]">
+    <div class="mx-auto max-w-[46.5rem] px-5">
+      <h2 class="mb-8 font-titulos font-medium text-[clamp(1.875rem,4.5vw,2.5rem)] leading-[1.15] tracking-[-0.015em] text-balance">Por qué este taller</h2>
+      <p class="mb-6 max-w-[58ch] font-titulos text-[clamp(1.35rem,3vw,1.6rem)] leading-snug text-pretty">Un cliente entra en la perfumería, se acerca al lineal y dice: «No, gracias. Solo estoy mirando». Muchas veces la venta no se pierde por un no: se pierde porque nos retiramos demasiado pronto.</p>
+      <p class="max-w-[58ch] text-suave">La conversión no mejora simplemente insistiendo. Mejora cuando el equipo sabe qué preguntar, escucha la respuesta y recomienda con criterio. Eso es lo que trabaja este taller, y se nota en tres indicadores de la tienda: la conversión, las unidades por ticket (UPT) y el ticket medio.</p>
     </div>
   </section>
 
-  <section>
-    <div class="contenedor">
-      <h2 id="formacion">¿Qué vas a aprender?</h2>
-      <ul class="aprendes">
-        <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9.5 7 13l7.5-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hacer preguntas abiertas para entender qué busca el cliente.</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9.5 7 13l7.5-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Recomendar un complemento que encaje con su compra.</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9.5 7 13l7.5-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Enseñar a usar los productos en una rutina sencilla.</span></li>
+  <!-- Qué vas a aprender -->
+  <section id="formacion" class="scroll-mt-8 border-t border-linea py-[clamp(3.5rem,8vw,5.5rem)]">
+    <div class="mx-auto max-w-[46.5rem] px-5">
+      <h2 class="mb-8 font-titulos font-medium text-[clamp(1.875rem,4.5vw,2.5rem)] leading-[1.15] tracking-[-0.015em] text-balance">¿Qué vas a aprender?</h2>
+      <ul class="max-w-[60ch]">
+        <li class="grid grid-cols-[1.5rem_1fr] gap-4 border-b border-linea py-[1.15rem] first:pt-0"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" class="mt-1.5 text-acento"><path d="M3.5 9.5 7 13l7.5-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hacer preguntas abiertas para entender qué busca el cliente.</span></li>
+        <li class="grid grid-cols-[1.5rem_1fr] gap-4 border-b border-linea py-[1.15rem]"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" class="mt-1.5 text-acento"><path d="M3.5 9.5 7 13l7.5-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Recomendar un complemento que encaje con su compra.</span></li>
+        <li class="grid grid-cols-[1.5rem_1fr] gap-4 border-b border-linea py-[1.15rem]"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" class="mt-1.5 text-acento"><path d="M3.5 9.5 7 13l7.5-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Enseñar a usar los productos en una rutina sencilla.</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="practica">
-    <div class="contenedor">
-      <h2>Así practicamos en el taller</h2>
-      <p class="cita">Una clienta entra y dice: «Busco un perfume para regalar».</p>
-      <p class="explicacion">En parejas, practicamos qué preguntas hacer antes de recomendar dos opciones.</p>
+  <!-- Así practicamos -->
+  <section class="border-t border-linea bg-crema py-[clamp(3.5rem,8vw,5.5rem)]">
+    <div class="mx-auto max-w-[46.5rem] px-5">
+      <h2 class="mb-8 font-titulos font-medium text-[clamp(1.875rem,4.5vw,2.5rem)] leading-[1.15] tracking-[-0.015em] text-balance">Así practicamos en el taller</h2>
+      <p class="max-w-[28ch] font-titulos italic text-[clamp(1.6rem,4vw,2.25rem)] leading-[1.3] text-balance">Una clienta entra y dice: «Busco un perfume para regalar».</p>
+      <p class="mt-6 max-w-[52ch] text-suave">En parejas, practicamos qué preguntas hacer antes de recomendar dos opciones.</p>
     </div>
   </section>
 
-  <section class="datos">
-    <div class="contenedor">
-      <h2>Formato propuesto</h2>
-      <dl class="ficha">
-        <div><dt>Para quién</dt><dd>Equipos de tienda de perfumería.</dd></div>
-        <div><dt>Cómo se trabaja</dt><dd>En parejas, con situaciones reales de mostrador: preguntar, escuchar y recomendar.</dd></div>
-        <div><dt>Qué se lleva el equipo</dt><dd>Preguntas para abrir la conversación y una forma sencilla de recomendar un complemento y explicar la rutina.</dd></div>
+  <!-- Formato propuesto -->
+  <section id="formato" class="scroll-mt-8 border-t border-linea py-[clamp(3.5rem,8vw,5.5rem)]">
+    <div class="mx-auto max-w-[46.5rem] px-5">
+      <h2 class="mb-8 font-titulos font-medium text-[clamp(1.875rem,4.5vw,2.5rem)] leading-[1.15] tracking-[-0.015em] text-balance">Formato propuesto</h2>
+      <dl class="max-w-[60ch]">
+        <div class="grid gap-1 border-b border-linea py-4 first:pt-0 sm:grid-cols-[minmax(7rem,10rem)_1fr] sm:gap-4"><dt class="font-bold">Para quién</dt><dd>Equipos de tienda de perfumería.</dd></div>
+        <div class="grid gap-1 border-b border-linea py-4 sm:grid-cols-[minmax(7rem,10rem)_1fr] sm:gap-4"><dt class="font-bold">Cómo se trabaja</dt><dd>En parejas, con situaciones reales de mostrador: preguntar, escuchar y recomendar.</dd></div>
+        <div class="grid gap-1 border-b border-linea py-4 sm:grid-cols-[minmax(7rem,10rem)_1fr] sm:gap-4"><dt class="font-bold">Qué se lleva el equipo</dt><dd>Preguntas para abrir la conversación y una forma sencilla de recomendar un complemento y explicar la rutina.</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="practica">
-    <div class="contenedor">
-      <h2>Cómo sabremos si funciona</h2>
-      <p class="explicacion explicacion-primera">Comparamos los indicadores de las tiendas antes y después del taller. No prometemos cifras: lo comprobamos con datos.</p>
-      <dl class="ficha">
-        <div><dt>Conversión</dt><dd>Cuántas personas que entran acaban comprando.</dd></div>
-        <div><dt>UPT</dt><dd>Cuántas unidades lleva cada ticket.</dd></div>
-        <div><dt>Ticket medio</dt><dd>Cuánto gasta de media cada cliente.</dd></div>
+  <!-- Cómo sabremos si funciona -->
+  <section class="border-t border-linea bg-crema py-[clamp(3.5rem,8vw,5.5rem)]">
+    <div class="mx-auto max-w-[46.5rem] px-5">
+      <h2 class="mb-8 font-titulos font-medium text-[clamp(1.875rem,4.5vw,2.5rem)] leading-[1.15] tracking-[-0.015em] text-balance">Cómo sabremos si funciona</h2>
+      <p class="mb-8 max-w-[52ch] text-suave">Comparamos los indicadores de las tiendas antes y después del taller. No prometemos cifras: lo comprobamos con datos.</p>
+      <dl class="max-w-[60ch]">
+        <div class="grid gap-1 border-b border-linea py-4 first:pt-0 sm:grid-cols-[minmax(7rem,10rem)_1fr] sm:gap-4"><dt class="font-bold">Conversión</dt><dd>Cuántas personas que entran acaban comprando.</dd></div>
+        <div class="grid gap-1 border-b border-linea py-4 sm:grid-cols-[minmax(7rem,10rem)_1fr] sm:gap-4"><dt class="font-bold">UPT</dt><dd>Cuántas unidades lleva cada ticket.</dd></div>
+        <div class="grid gap-1 border-b border-linea py-4 sm:grid-cols-[minmax(7rem,10rem)_1fr] sm:gap-4"><dt class="font-bold">Ticket medio</dt><dd>Cuánto gasta de media cada cliente.</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="autor">
-    <div class="contenedor">
-      <h2>Quién imparte el taller</h2>
-      <p class="autor-intro">Soy César Real Ardite. Llevo más de treinta años en retail: empecé en el punto de venta y hoy soy Area Manager. Gestiono diez tiendas y un equipo de unas cuarenta personas.</p>
-      <p>En este tiempo he formado a responsables de tienda y he acompañado a equipos en el día a día. Este taller está pensado para practicar lo que pasa en el mostrador, sin recetas mágicas y sin jerga vacía.</p>
-      <div class="trayectoria">
+  <!-- Quién imparte el taller -->
+  <section id="autor" class="scroll-mt-8 border-t border-linea py-[clamp(3.5rem,8vw,5.5rem)]">
+    <div class="mx-auto max-w-[46.5rem] px-5">
+      <h2 class="mb-8 font-titulos font-medium text-[clamp(1.875rem,4.5vw,2.5rem)] leading-[1.15] tracking-[-0.015em] text-balance">Quién imparte el taller</h2>
+      <p class="mb-5 max-w-[58ch] font-titulos text-[clamp(1.35rem,3vw,1.6rem)] leading-snug text-pretty">Soy César Real Ardite. Llevo más de treinta años en retail: empecé en el punto de venta y hoy soy Area Manager. Gestiono diez tiendas y un equipo de unas cuarenta personas.</p>
+      <p class="max-w-[58ch] text-suave">En este tiempo he formado a responsables de tienda y he acompañado a equipos en el día a día. Este taller está pensado para practicar lo que pasa en el mostrador, sin recetas mágicas y sin jerga vacía.</p>
+
+      <div class="mt-11 mb-10 grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-x-12 gap-y-10">
         <div>
-          <h3>Formación</h3>
-          <ul class="lista-fina">
-            <li><strong>Psicólogo clínico</strong><span>Centro Internacional de Psicoanálisis (CIP)</span></li>
-            <li><strong>Administración y Dirección de Empresas</strong><span>EAE Business School</span></li>
-            <li><strong>PowerIA: Máster y Certificación en Inteligencia Artificial para profesionales del negocio</strong><span>thePower</span></li>
+          <h3 class="mb-4 font-titulos text-[1.375rem] font-medium">Formación</h3>
+          <ul>
+            <li class="grid gap-0.5 border-t border-linea py-[.9rem] text-base leading-normal"><strong class="font-bold">Psicólogo clínico</strong><span class="text-suave">Centro Internacional de Psicoanálisis (CIP)</span></li>
+            <li class="grid gap-0.5 border-t border-linea py-[.9rem] text-base leading-normal"><strong class="font-bold">Administración y Dirección de Empresas</strong><span class="text-suave">EAE Business School</span></li>
+            <li class="grid gap-0.5 border-t border-linea py-[.9rem] text-base leading-normal"><strong class="font-bold">PowerIA: Máster y Certificación en Inteligencia Artificial para profesionales del negocio</strong><span class="text-suave">thePower</span></li>
           </ul>
         </div>
         <div>
-          <h3>Proyectos</h3>
-          <ul class="lista-fina">
-            <li><strong>Es Belleza</strong><span>Blog sobre retail, liderazgo e inteligencia aplicada a tiendas.</span></li>
-            <li><strong>FARO</strong><span>Proyecto de análisis y apoyo a la gestión retail. Es un prototipo profesional: no muestra datos de ninguna tienda ni de ninguna empresa.</span></li>
-            <li><strong>NEXO</strong><span>Herramienta para organizar horarios, coberturas, horas acumuladas o recuperadas y conciliación. En desarrollo.</span></li>
+          <h3 class="mb-4 font-titulos text-[1.375rem] font-medium">Proyectos</h3>
+          <ul>
+            <li class="grid gap-0.5 border-t border-linea py-[.9rem] text-base leading-normal"><strong class="font-bold">Es Belleza</strong><span class="text-suave">Blog sobre retail, liderazgo e inteligencia aplicada a tiendas.</span></li>
+            <li class="grid gap-0.5 border-t border-linea py-[.9rem] text-base leading-normal"><strong class="font-bold">FARO</strong><span class="text-suave">Proyecto de análisis y apoyo a la gestión retail. Es un prototipo profesional: no muestra datos de ninguna tienda ni de ninguna empresa.</span></li>
+            <li class="grid gap-0.5 border-t border-linea py-[.9rem] text-base leading-normal"><strong class="font-bold">NEXO</strong><span class="text-suave">Herramienta para organizar horarios, coberturas, horas acumuladas o recuperadas y conciliación. En desarrollo.</span></li>
           </ul>
         </div>
       </div>
-      <a class="enlace" href="https://esbelleza.org/cesar-real">Más sobre mí en Es Belleza</a>
+
+      <a href="https://esbelleza.org/cesar-real" class="rounded-sm font-medium text-acento underline decoration-1 underline-offset-[.25em] transition-all hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-acento">Más sobre mí en Es Belleza</a>
     </div>
   </section>
 
-  <section class="contacto">
-    <div class="contenedor">
-      <h2>Hablemos</h2>
-      <p class="explicacion explicacion-primera">Si te encaja la propuesta, escríbeme y vemos cómo ponerla en marcha con tu equipo.</p>
-      <a class="boton" href="https://esbelleza.org/contacto">Contactar</a>
+  <!-- Contacto -->
+  <section id="contacto" class="scroll-mt-8 border-t border-linea py-[clamp(3.5rem,8vw,5.5rem)]">
+    <div class="mx-auto max-w-[46.5rem] px-5">
+      <h2 class="mb-8 font-titulos font-medium text-[clamp(1.875rem,4.5vw,2.5rem)] leading-[1.15] tracking-[-0.015em] text-balance">Hablemos</h2>
+      <p class="mb-8 max-w-[52ch] text-suave">Si te encaja la propuesta, escríbeme y vemos cómo ponerla en marcha con tu equipo.</p>
+      <a href="https://esbelleza.org/contacto" class="inline-flex items-center rounded-sm bg-acento px-[1.4rem] py-[.9rem] font-medium text-fondo transition hover:bg-acento-oscuro active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-acento">Contactar</a>
     </div>
   </section>
 </main>
+
+<footer class="border-t border-linea">
+  <div class="mx-auto max-w-[46.5rem] px-5 py-8 flex flex-col gap-2 text-base text-suave sm:flex-row sm:items-center sm:justify-between">
+    <p>© 2026 César Real Ardite · Es Belleza</p>
+    <a href="https://esbelleza.org" class="rounded-sm underline decoration-1 underline-offset-[.25em] hover:text-acento transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-acento">esbelleza.org</a>
+  </div>
+</footer>
 
 </body>
 </html>
